@@ -1,4 +1,4 @@
-import { saveChangedDetail } from "./local-db";
+import { saveChangedDetail } from "./remote-db";
 
 type MeterResponse = {
   data?: {
@@ -58,7 +58,7 @@ export async function fetchMeterInfo() {
 
   const meterResponse = (await response.json()) as MeterResponse;
   const detail = toBillingDetail(meterResponse);
-  saveChangedDetail(detail);
+  await saveChangedDetail(detail);
 
   return {
     remainMoney: detail.remain_money,

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBillingDetails } from "../../lib/local-db";
+import { getBillingDetails } from "../../lib/remote-db";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -8,8 +8,8 @@ function formatMoney(value: number | null) {
   return value === null ? "--" : `¥${value.toFixed(2)}`;
 }
 
-export default function DetailsPage() {
-  const details = getBillingDetails();
+export default async function DetailsPage() {
+  const details = await getBillingDetails();
 
   return (
     <main className="page-enter min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_100%)] px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
