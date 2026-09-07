@@ -36,6 +36,7 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 ## 本地账单明细
 
-应用使用项目根目录下的 `data/billing.sqlite` 保存账单明细，不连接远程
-Supabase。每次页面查询得到的账单日期、余额或已用金额与最新记录不同时，
-应用会追加一条记录；相同数据不会重复写入。
+本地开发时，应用使用项目根目录下的 `data/billing.sqlite` 保存账单明细；
+部署到 Vercel 时使用可写的 `/tmp/cycy-checkmoney/billing.sqlite`。每次页面查询
+得到的账单日期、余额或已用金额与最新记录不同时，应用会追加一条记录；相同数据
+不会重复写入。Vercel 的 `/tmp` 属于临时存储，实例重启后数据可能被清空。

@@ -2,7 +2,9 @@ import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
 
-const dataDirectory = path.join(process.cwd(), "data");
+const dataDirectory = process.env.VERCEL
+  ? path.join("/tmp", "cycy-checkmoney")
+  : path.join(process.cwd(), "data");
 fs.mkdirSync(dataDirectory, { recursive: true });
 
 const database = new Database(path.join(dataDirectory, "billing.sqlite"));

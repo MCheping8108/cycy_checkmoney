@@ -2,6 +2,7 @@ import { fetchMeterInfo } from "../lib/billing";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 function formatCurrency(value: string | number | null | undefined) {
   if (value === undefined || value === null || value === "") {

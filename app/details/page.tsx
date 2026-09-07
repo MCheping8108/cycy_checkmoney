@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getBillingDetails } from "../../lib/local-db";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 function formatMoney(value: number | null) {
   return value === null ? "--" : `¥${value.toFixed(2)}`;
