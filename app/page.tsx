@@ -1,7 +1,9 @@
-const apiUrl =
-  "https://cycy.tjcyfz.com/integration/api/getMeterMonth?amMeterId=710D&meterId=1088820940514025485&deptId=1076878500508733440&type=0";
+import { fetchMeterInfo } from "../lib/billing";
+import Link from "next/link";
 
-function formatCurrency(value: string | number | undefined) {
+export const dynamic = "force-dynamic";
+
+function formatCurrency(value: string | number | null | undefined) {
   if (value === undefined || value === null || value === "") {
     return "¥--";
   }
@@ -19,17 +21,13 @@ function formatCurrency(value: string | number | undefined) {
 
 async function getMeterInfo() {
   try {
-    const res = await fetch(apiUrl, { next: { revalidate: 60 } });
-    if (!res.ok) {
-      throw new Error("request failed");
-    }
-
-    const response = await res.json();
+    const response = await fetchMeterInfo();
     return {
-      remainMoney: formatCurrency(response?.data?.remainMoney),
-      status: response?.message || "数据已更新",
+      remainMoney: formatCurrency(response.remainMoney),
+      status: response.status,
     };
-  } catch {
+  } catch (error) {
+    console.error("Failed to query and save meter details:", error);
     return {
       remainMoney: "¥--",
       status: "暂时无法获取实时数据",
@@ -41,7 +39,7 @@ export default async function Home() {
   const meter = await getMeterInfo();
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_100%)] px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
+    <main className="page-enter min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_100%)] px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
         <section className="overflow-hidden rounded-[28px] border border-white/60 bg-white/80 p-6 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.25)] backdrop-blur md:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -103,14 +101,25 @@ export default async function Home() {
 
         <section className="grid gap-4 md:grid-cols-3">
           {[
-            { title: "查看明细", desc: "查看本月消费情况" },
+            { title: "查看明细", desc: "查看本月消费情况", href: "/details" },
             { title: "缴费入口", desc: "快速前往缴费页面" },
             { title: "联系物业", desc: "遇到问题可直接咨询" },
           ].map((item) => (
-            <div key={item.title} className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-lg font-semibold text-slate-900">{item.title}</p>
-              <p className="mt-2 text-sm text-slate-600">{item.desc}</p>
-            </div>
+            item.href ? (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="interactive-card rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow-md"
+              >
+                <p className="text-lg font-semibold text-slate-900">{item.title}</p>
+                <p className="mt-2 text-sm text-slate-600">{item.desc}</p>
+              </Link>
+            ) : (
+              <div key={item.title} className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm">
+                <p className="text-lg font-semibold text-slate-900">{item.title}</p>
+                <p className="mt-2 text-sm text-slate-600">{item.desc}</p>
+              </div>
+            )
           ))}
         </section>
       </div>
