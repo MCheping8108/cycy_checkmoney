@@ -41,6 +41,10 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 相同数据不会重复写入。部署到 Vercel 时，需要在项目 Settings 的 Environment
 Variables 中配置同名变量。
 
+`costed_money` 不读取接口字段，而是在查询时间变化时按上一条记录的
+`remain_money - 当前记录的 remain_money` 自动计算；首次记录没有上一次余额时为
+`null`。
+
 首次使用请在 Supabase SQL Editor 执行 `supabase/details.sql`，确保金额字段为
 `numeric(12, 2)` 并允许应用读写。
 

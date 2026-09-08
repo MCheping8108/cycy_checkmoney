@@ -20,19 +20,31 @@ export async function saveChangedDetail(detail: BillingDetailRow) {
   }
 
   const isUnchanged =
-    latest?.time === detail.time &&
-    Number(latest.remain_money) === detail.remain_money &&
-    (latest.costed_money === null
-      ? detail.costed_money === null
-      : Number(latest.costed_money) === detail.costed_money);
+    latest?.time === detail.time;
 
   if (!isUnchanged) {
+    const nextId = latest?.id ? Number(latest.id) + 1 : 1;
+    const previousRemain =
+      latest?.remain_money === null || latest?.remain_money === undefined
+        ? null
+        : Number(latest.remain_money);
+    const currentRemain =
+      detail.remain_money === null ? null : Number(detail.remain_money);
+    const costedMoney =
+      previousRemain !== null &&
+      currentRemain !== null &&
+      Number.isFinite(previousRemain) &&
+      Number.isFinite(currentRemain)
+        ? previousRemain - currentRemain
+        : null;
+
     const { error: insertError } = await supabase
       .from("details")
       .insert({
+        id: nextId,
         time: detail.time,
         remain_money: detail.remain_money,
-        costed_money: detail.costed_money,
+        costed_money: costedMoney,
       });
 
     if (insertError) {

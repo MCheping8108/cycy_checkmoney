@@ -3,9 +3,6 @@ import { saveChangedDetail } from "./remote-db";
 type MeterResponse = {
   data?: {
     remainMoney?: string | number | null;
-    costedMoney?: string | number | null;
-    costed_money?: string | number | null;
-    cost?: string | number | null;
     timeStamp?: string | null;
   };
 };
@@ -41,9 +38,7 @@ function toBillingDetail(response: MeterResponse): BillingDetail {
   return {
     time: toDate(data?.timeStamp),
     remain_money: toNumber(data?.remainMoney),
-    costed_money: toNumber(
-      data?.costedMoney ?? data?.costed_money ?? data?.cost,
-    ),
+    costed_money: null,
   };
 }
 
