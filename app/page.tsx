@@ -103,8 +103,8 @@ export default async function Home() {
         <section className="grid gap-4 md:grid-cols-3">
           {[
             { title: "查看明细", desc: "查看本月消费情况", href: "/details" },
-            { title: "缴费入口", desc: "快速前往缴费页面" },
-            { title: "联系物业", desc: "遇到问题可直接咨询" },
+            { title: "缴费入口", desc: "快速前往缴费页面（只能启动微信，因为傻逼腾讯不能直接跳转到小程序）", href: "weixin://" },
+            { title: "联系物业", desc: "遇到问题可直接咨询（只能启动微信，因为傻逼腾讯不能直接跳转到微信个人主页）", href: "weixin://" },
           ].map((item) => (
             item.href ? (
               <Link
