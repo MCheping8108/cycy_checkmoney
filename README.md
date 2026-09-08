@@ -43,3 +43,7 @@ Variables 中配置同名变量。
 
 首次使用请在 Supabase SQL Editor 执行 `supabase/details.sql`，确保金额字段为
 `numeric(12, 2)` 并允许应用读写。
+
+Vercel 不会读取项目里的 `.env.local` 文件。请在 Vercel 项目
+Settings -> Environment Variables 中添加 `NEXT_PUBLIC_SUPABASE_URL` 和
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`，勾选 Production，然后重新部署。

@@ -1,15 +1,31 @@
 import Link from "next/link";
-import { getBillingDetails } from "../../lib/remote-db";
+import {
+  getBillingDetails,
+  type BillingDetailRow,
+} from "../../lib/remote-db";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-function formatMoney(value: number | null) {
-  return value === null ? "--" : `¥${value.toFixed(2)}`;
+function formatMoney(value: number | string | null) {
+  if (value === null || value === "") {
+    return "--";
+  }
+
+  const amount = Number(value);
+  return Number.isFinite(amount) ? `¥${amount.toFixed(2)}` : "--";
 }
 
 export default async function DetailsPage() {
-  const details = await getBillingDetails();
+  let details: BillingDetailRow[] = [];
+  let errorMessage = "";
+
+  try {
+    details = await getBillingDetails();
+  } catch (error) {
+    console.error("Failed to load billing details:", error);
+    errorMessage = "账单明细暂时无法加载，请检查 Vercel 环境变量和 Supabase 权限。";
+  }
 
   return (
     <main className="page-enter min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_100%)] px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
@@ -33,7 +49,9 @@ export default async function DetailsPage() {
         </div>
 
         <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
-          {details.length === 0 ? (
+          {errorMessage ? (
+            <div className="p-8 text-center text-rose-600">{errorMessage}</div>
+          ) : details.length === 0 ? (
             <div className="p-8 text-center text-slate-500">
               暂无账单记录，请先返回首页进行一次查询。
             </div>

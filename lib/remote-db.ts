@@ -3,8 +3,8 @@ import { supabase } from "./supabase";
 export type BillingDetailRow = {
   id?: number;
   time: string;
-  remain_money: number | null;
-  costed_money: number | null;
+  remain_money: number | string | null;
+  costed_money: number | string | null;
 };
 
 export async function saveChangedDetail(detail: BillingDetailRow) {
