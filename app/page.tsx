@@ -40,12 +40,12 @@ export default async function Home() {
   const meter = await getMeterInfo();
 
   return (
-    <main className="page-enter min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_100%)] px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
+    <main className="liquid-shell page-enter min-h-screen px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-6">
-        <section className="overflow-hidden rounded-[28px] border border-white/60 bg-white/80 p-6 shadow-[0_20px_60px_-20px_rgba(15,23,42,0.25)] backdrop-blur md:p-8">
+        <section className="glass-panel-strong overflow-hidden rounded-[32px] p-6 md:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
+              <p className="mb-3 inline-flex rounded-full border border-blue-200/60 bg-blue-100/70 px-3 py-1 text-sm font-medium text-blue-700">
                 实时查询 · 物业水电费
               </p>
               <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
@@ -56,16 +56,16 @@ export default async function Home() {
               </p>
             </div>
 
-            <div className="rounded-3xl bg-slate-900 p-5 text-white shadow-lg">
-              <p className="text-sm text-slate-400">当前余额</p>
-              <p className="mt-2 text-4xl font-semibold">{meter.remainMoney}</p>
-              <p className="mt-2 text-sm text-slate-300">{meter.status}</p>
+            <div className="glass-dark rounded-[30px] p-5">
+              <p className="text-sm text-slate-600">当前余额</p>
+              <p className="mt-2 text-4xl font-semibold text-slate-950">{meter.remainMoney}</p>
+              <p className="mt-2 text-sm text-slate-600">{meter.status}</p>
             </div>
           </div>
         </section>
 
         <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="glass-panel rounded-[28px] p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-500">本月数据</p>
@@ -82,7 +82,7 @@ export default async function Home() {
                 ["账户编号", "710D"],
                 ["查询时间", new Date().toLocaleString("zh-CN", { hour: "2-digit", minute: "2-digit", month: "long", day: "numeric" })],
               ].map(([label, value]) => (
-                <div key={label} className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
+                <div key={label} className="glass-stat rounded-2xl p-4">
                   <p className="text-sm text-slate-500">{label}</p>
                   <p className="mt-2 text-lg font-semibold text-slate-900">{value}</p>
                 </div>
@@ -90,12 +90,12 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="rounded-[28px] border border-slate-200 bg-slate-900 p-6 text-white shadow-sm">
-            <p className="text-sm text-slate-400">提醒事项</p>
-            <ul className="mt-5 space-y-3 text-sm text-slate-300">
-              <li className="rounded-2xl bg-white/10 p-4">建议每月提前 7 天查看余额，避免遗漏缴纳。</li>
-              <li className="rounded-2xl bg-white/10 p-4">如有异常波动，可及时联系物业服务中心。</li>
-              <li className="rounded-2xl bg-white/10 p-4">可将本页收藏为常用入口，方便随时查看。</li>
+          <div className="glass-dark rounded-[28px] p-6">
+            <p className="text-sm text-slate-600">提醒事项</p>
+            <ul className="mt-5 space-y-3 text-sm text-slate-700">
+              <li className="rounded-2xl border border-white/40 bg-white/20 p-4">建议每月提前 7 天查看余额，避免遗漏缴纳。</li>
+              <li className="rounded-2xl border border-white/40 bg-white/20 p-4">如有异常波动，可及时联系物业服务中心。</li>
+              <li className="rounded-2xl border border-white/40 bg-white/20 p-4">可将本页收藏为常用入口，方便随时查看。</li>
             </ul>
           </div>
         </section>
@@ -110,7 +110,7 @@ export default async function Home() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="interactive-card rounded-[24px] border border-slate-200 bg-white p-5 shadow-sm hover:border-blue-300 hover:shadow-md"
+                className="glass-action interactive-card rounded-[24px] p-5 hover:border-blue-300/80 hover:shadow-[0_20px_50px_rgba(84,103,187,0.18)]"
               >
                 <p className="text-lg font-semibold text-slate-900">{item.title}</p>
                 <p className="mt-2 text-sm text-slate-600">{item.desc}</p>

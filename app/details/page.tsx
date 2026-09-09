@@ -28,11 +28,11 @@ export default async function DetailsPage() {
   }
 
   return (
-    <main className="page-enter min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_30%),linear-gradient(135deg,_#f8fbff_0%,_#eef4ff_100%)] px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
+    <main className="liquid-shell page-enter min-h-screen px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
+            <p className="mb-3 inline-flex rounded-full border border-blue-200/60 bg-blue-100/70 px-3 py-1 text-sm font-medium text-blue-700">
               账单记录
             </p>
             <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
@@ -42,13 +42,13 @@ export default async function DetailsPage() {
           </div>
           <Link
             href="/"
-            className="interactive-card rounded-lg text-sm font-medium text-blue-700 hover:text-blue-900"
+            className="glass-action interactive-card rounded-full px-4 py-2 text-sm font-medium text-blue-700 hover:text-blue-900"
           >
             返回首页
           </Link>
         </div>
 
-        <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
+        <section className="glass-panel overflow-hidden rounded-[28px]">
           {errorMessage ? (
             <div className="p-8 text-center text-rose-600">{errorMessage}</div>
           ) : details.length === 0 ? (
