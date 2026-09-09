@@ -19,8 +19,20 @@ export async function saveChangedDetail(detail: BillingDetailRow) {
     throw latestError;
   }
 
+  const latestRemain =
+    latest?.remain_money === null || latest?.remain_money === undefined
+      ? null
+      : Number(latest.remain_money);
+  const currentRemain =
+    detail.remain_money === null ? null : Number(detail.remain_money);
   const isUnchanged =
-    latest?.time === detail.time;
+    latest !== null &&
+    latest !== undefined &&
+    ((latestRemain === null && currentRemain === null) ||
+      (latestRemain !== null &&
+        currentRemain !== null &&
+        Number.isFinite(latestRemain) &&
+        latestRemain === currentRemain));
 
   if (!isUnchanged) {
     const nextId = latest?.id ? Number(latest.id) + 1 : 1;
