@@ -5,12 +5,13 @@ export type BillingDetailRow = {
   time: string;
   remain_money: number | string | null;
   costed_money: number | string | null;
+  description?: string | null;
 };
 
 export async function saveChangedDetail(detail: BillingDetailRow) {
   const { data: latest, error: latestError } = await supabase
     .from("details")
-    .select("id, time, remain_money, costed_money")
+    .select("id, time, remain_money, costed_money, description")
     .order("id", { ascending: false })
     .limit(1)
     .maybeSingle();
@@ -49,6 +50,12 @@ export async function saveChangedDetail(detail: BillingDetailRow) {
       Number.isFinite(currentRemain)
         ? previousRemain - currentRemain
         : null;
+    const description =
+      previousRemain !== null &&
+      currentRemain !== null &&
+      currentRemain > previousRemain
+        ? `新增 ${(currentRemain - previousRemain).toFixed(2)} 元`
+        : detail.description ?? null;
 
     const { error: insertError } = await supabase
       .from("details")
@@ -57,6 +64,7 @@ export async function saveChangedDetail(detail: BillingDetailRow) {
         time: detail.time,
         remain_money: detail.remain_money,
         costed_money: costedMoney,
+        description,
       });
 
     if (insertError) {
@@ -68,7 +76,7 @@ export async function saveChangedDetail(detail: BillingDetailRow) {
 export async function getBillingDetails() {
   const { data, error } = await supabase
     .from("details")
-    .select("id, time, remain_money, costed_money")
+    .select("id, time, remain_money, costed_money, description")
     .order("id", { ascending: false });
 
   if (error) {

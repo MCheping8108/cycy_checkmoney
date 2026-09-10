@@ -13,6 +13,9 @@ alter table public.details
   alter column costed_money type numeric(12, 2)
   using costed_money::numeric;
 
+alter table public.details
+  add column if not exists description text;
+
 alter table public.details enable row level security;
 
 grant select, insert on table public.details to anon;

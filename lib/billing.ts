@@ -43,20 +43,42 @@ function toBillingDetail(response: MeterResponse): BillingDetail {
 }
 
 export async function fetchMeterInfo() {
-  const apiUrl =
-    "https://cycy.tjcyfz.com/integration/api/getMeterMonth?amMeterId=710D&meterId=1088820940514025485&deptId=1076878500508733440&type=0";
+  // const apiUrl =
+  //   "https://cycy.tjcyfz.com/integration/api/getMeterMonth?amMeterId=710D&meterId=1088820940514025485&deptId=1076878500508733440&type=0";
 
-  const response = await fetch(apiUrl, { cache: "no-store" });
-  if (!response.ok) {
-    throw new Error(`Meter request failed with status ${response.status}`);
+  // const response = await fetch(apiUrl, { cache: "no-store" });
+  // if (!response.ok) {
+  //   throw new Error(`Meter request failed with status ${response.status}`);
+  // }
+
+  // const meterResponse = (await response.json()) as MeterResponse;
+  // const detail = toBillingDetail(meterResponse);
+  // await saveChangedDetail(detail);
+
+  // return {
+  //   remainMoney: detail.remain_money,
+  //   status: "数据已更新",
+  // };
+  try {
+    const apiUrl =
+      "https://cycy.tjcyfz.com/integration/api/getMeterMonth?amMeterId=710D&meterId=1088820940514025485&deptId=1076878500508733440&type=0";
+
+    const response = await fetch(apiUrl, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`Meter request failed with status ${response.status}`);
+    }
+    const meterResponse = (await response.json()) as MeterResponse;
+    const detail = toBillingDetail(meterResponse);
+    await saveChangedDetail(detail);
+
+    return {
+      remainMoney: detail.remain_money,
+      status: "数据已更新",
+    };
+
+  } catch (error) {
+    console.error("Failed to fetch meter info:", error);
+    throw new Error("Failed to fetch meter info");
   }
 
-  const meterResponse = (await response.json()) as MeterResponse;
-  const detail = toBillingDetail(meterResponse);
-  await saveChangedDetail(detail);
-
-  return {
-    remainMoney: detail.remain_money,
-    status: "数据已更新",
-  };
 }

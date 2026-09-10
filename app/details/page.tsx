@@ -29,7 +29,7 @@ export default async function DetailsPage() {
 
   return (
     <main className="liquid-shell page-enter min-h-screen px-4 py-8 text-slate-800 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 inline-flex rounded-full border border-blue-200/60 bg-blue-100/70 px-3 py-1 text-sm font-medium text-blue-700">
@@ -60,7 +60,7 @@ export default async function DetailsPage() {
               {details.map((detail) => (
                 <div
                   key={detail.id}
-                  className="interactive-card grid gap-4 p-5 sm:grid-cols-[1fr_1fr_1fr] sm:items-center"
+                  className="interactive-card grid gap-4 p-5 sm:grid-cols-[repeat(4,minmax(0,1fr))] sm:items-center"
                 >
                   <div>
                     <p className="text-sm text-slate-500">日期</p>
@@ -76,6 +76,18 @@ export default async function DetailsPage() {
                     <p className="text-sm text-slate-500">已用金额</p>
                     <p className="mt-1 font-semibold text-slate-900">
                       {formatMoney(detail.costed_money)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-slate-500">备注/描述</p>
+                    <p
+                      className={`mt-1 font-semibold ${
+                        detail.description?.startsWith("新增 ")
+                          ? "text-emerald-600"
+                          : "text-slate-900"
+                      }`}
+                    >
+                      {detail.description || "--"}
                     </p>
                   </div>
                 </div>
