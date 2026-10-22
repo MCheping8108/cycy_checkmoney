@@ -66,7 +66,7 @@ body {
   }
 }
 
-.liquid-shell {
+/* .liquid-shell {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -101,7 +101,7 @@ body {
   bottom: 2%;
   background: rgba(226, 150, 255, 0.42);
   animation: ambient-drift 22s ease-in-out -6s infinite alternate-reverse;
-}
+} */
 
 .glass-panel,
 .glass-panel-strong,
@@ -193,6 +193,22 @@ body {
     0 12px 30px rgba(75, 94, 151, 0.08);
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.details-aurora {
+  overflow: visible;
+  background: transparent;
+}
+
+.details-aurora > .elyri-aurora__canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.details-aurora > .elyri-aurora__content {
+  min-height: 100vh;
 }
 
 @keyframes page-enter {
