@@ -1,8 +1,6 @@
 import { fetchMeterInfo } from "../lib/billing";
 import Link from "next/link";
 import { GradientText } from "../src/components/elyri/GradientTextClient";
-import '@elyri/motion/styles.css'
-import '@elyri/ui/styles.css'
 import { Aurora } from "../components/elyri/Aurora";
 import { ParticleText } from '../components/elyri/ParticleText';
 import type { ParticleTextProps } from '../components/elyri/ParticleText';
