@@ -1,3 +1,4 @@
+import "server-only";
 import { saveChangedDetail } from "./remote-db";
 
 type MeterResponse = {
@@ -66,7 +67,7 @@ export async function fetchMeterInfo() {
 
   } catch (error) {
     console.error("Failed to fetch meter info:", error);
-    throw new Error("Failed to fetch meter info");
+    throw error;
   }
 
 }
