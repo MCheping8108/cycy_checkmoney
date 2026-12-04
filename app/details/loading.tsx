@@ -2,6 +2,7 @@
 
 import { Aurora } from "../../components/elyri/Aurora";
 import { Skeleton } from "../../components/elyri/Skeleton";
+import Image from "next/image";
 
 export default function Loading() {
   return (
@@ -32,9 +33,13 @@ export default function Loading() {
             aria-hidden="true"
             className="glass-panel overflow-hidden rounded-[28px] p-5 sm:p-6"
           >
-            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <Skeleton shape="rect" width="8rem" height="1.5rem" />
-              <Skeleton shape="rect" width="min(20rem, 100%)" height="2.5rem" />
+            <div className="mb-6 flex items-center justify-center">
+              <Image
+                src="/nahida.gif"
+                alt="Loading placeholder"
+                width={360}
+                height={360}
+              />
             </div>
 
             <div className="grid grid-cols-4 gap-x-4 gap-y-5">
