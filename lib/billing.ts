@@ -1,5 +1,6 @@
 import "server-only";
 import { saveChangedDetail } from "./remote-db";
+import { sendLowBalanceAlert } from "./resend";
 
 type MeterResponse = {
   data?: {
@@ -45,11 +46,10 @@ function toBillingDetail(response: MeterResponse): BillingDetail {
 
 export async function fetchMeterInfo() {
   try {
-    const apiUrl =
-      process.env.NEXT_PUBLIC_METER_API_URL;
+    const apiUrl = process.env.METER_API_URL;
 
     if (!apiUrl) {
-      throw new Error("NEXT_PUBLIC_METER_API_URL is not configured");
+      throw new Error("METER_API_URL is not configured");
     }
 
     const response = await fetch(apiUrl, { cache: "no-store" });
@@ -60,8 +60,19 @@ export async function fetchMeterInfo() {
     const detail = toBillingDetail(meterResponse);
     await saveChangedDetail(detail);
 
+    try {
+      if (process.env.ENABLE_LOW_BALANCE_ALERT === "true") {
+        await sendLowBalanceAlert(detail.remain_money);
+      } else {
+        console.log("Low balance alert is disabled.");
+      }
+    } catch (error) {
+      console.error("Failed to send low-balance email notification:", error);
+    }
+
     return {
       remainMoney: detail.remain_money,
+      timeStamp: meterResponse.data?.timeStamp ?? null,
       status: "数据已更新",
     };
 
