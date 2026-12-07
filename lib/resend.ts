@@ -15,7 +15,7 @@ export async function sendEmail({ to, subject, html }: EmailRequest) {
 
   const resend = new Resend(apiKey);
   const { data, error } = await resend.emails.send({
-    from: "resend@peacefuly.top",
+    from: `${process.env.RESEND_FROM_EMAIL}`,
     to,
     subject,
     html,
@@ -29,14 +29,14 @@ export async function sendEmail({ to, subject, html }: EmailRequest) {
 }
 
 export async function sendLowBalanceAlert(remainMoney: number | null) {
-  if (remainMoney === null || !Number.isFinite(remainMoney) || remainMoney >= 30) {
+  if (remainMoney === null || !Number.isFinite(remainMoney) || remainMoney >= Number(process.env.LIMIT_REMAINING)) {
     return;
   }
 
   const formattedBalance = remainMoney.toFixed(2);
   await sendEmail({
-    to: "liuyiming53@outlook.com",
+    to: `${process.env.ALERT_EMAIL}`,
     subject: "余额不足提醒",
-    html: `<p>当前余额为 ¥${formattedBalance}，已低于 ¥30.00，请及时充值。</p>`,
+    html: `<p>当前余额为 ¥${formattedBalance}，已低于 ¥${Number(process.env.LIMIT_REMAINING).toFixed(2)}，请及时充值。</p>`,
   });
 }

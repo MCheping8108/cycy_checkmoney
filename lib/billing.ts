@@ -61,7 +61,11 @@ export async function fetchMeterInfo() {
     await saveChangedDetail(detail);
 
     try {
-      await sendLowBalanceAlert(detail.remain_money);
+      if (process.env.ENABLE_LOW_BALANCE_ALERT === "true") {
+        await sendLowBalanceAlert(detail.remain_money);
+      } else {
+        console.log("Low balance alert is disabled.");
+      }
     } catch (error) {
       console.error("Failed to send low-balance email notification:", error);
     }
