@@ -30,12 +30,14 @@ async function getMeterInfo() {
     return {
       remainMoney: formatCurrency(response.remainMoney),
       status: response.status,
+      timeStamp: response.timeStamp,
     };
   } catch (error) {
     console.error("Failed to query and save meter details:", error);
     return {
       remainMoney: "¥--",
       status: "暂时无法获取实时数据",
+      timeStamp: null,
     };
   }
 }
@@ -63,7 +65,7 @@ export default async function Home() {
             status={meter.status}
           />
 
-          <HomeCard2 />
+          <HomeCard2 timeStamp={meter.timeStamp} />
 
           <section className="grid gap-4 md:grid-cols-3">
             {[

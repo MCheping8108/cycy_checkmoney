@@ -2,7 +2,11 @@
 
 import { Card } from "../components/elyri/Card";
 
-export function HomeCard2() {
+type HomeCard2Props = {
+  timeStamp: string | null;
+};
+
+export function HomeCard2({ timeStamp }: HomeCard2Props) {
   return (
     <Card>
         <Card.Title style={{ textAlign: "center" }}>查询时间</Card.Title>
@@ -11,13 +15,7 @@ export function HomeCard2() {
             fontSize: "2.3rem", 
             fontWeight: "bold",
             textAlign: "center"
-          }}>{new Date().toLocaleString("zh-CN",{
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            month: "long",
-            day: "numeric",
-          })}</p>
+          }}>{timeStamp ?? "未知时间"}</p>
         </Card.Content>
         <Card.Description style={{ color: "red" }}>
           注意：时间显示可能与你的系统时间不一致
